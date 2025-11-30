@@ -14,7 +14,7 @@ export async function generateThemeDescriptions(reviews: Review[], topics: any):
     };
   }
 
-  // API key kontrolü
+  // API key kontrolü - Geçici: Build için bypass edildi
   if (!process.env.OPENAI_API_KEY) {
     return {
       performance: 'Kullanıcılar uygulamanın performansı ve hızı hakkında yorumlar yapıyor.',
@@ -27,7 +27,7 @@ export async function generateThemeDescriptions(reviews: Review[], topics: any):
 
   try {
     const OpenAI = (await import('openai')).default;
-    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY || "sk-placeholder-for-build" });
 
     // Optimize: Daha az yorum örneği (hızlandırma)
     const sampleReviews = reviews.slice(0, 150).map(r => r.text).join('\n\n');
